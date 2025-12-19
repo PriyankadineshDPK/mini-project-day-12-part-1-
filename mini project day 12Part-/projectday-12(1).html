@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Day-12(Part-1)</title>
+    <style>
+/*Mini Project-1*/
+.progress-container {
+  height: 24px;
+  width: 100%;
+  background-color: #c222af;
+  border-radius: 5px;
+  overflow: hidden; 
+}
+.progress-bar {
+  height: 100%;
+  background-image: linear-gradient(torigth, red,blue,pink);
+  text-align: center;
+  line-height: 24px; 
+  color: white;
+  transition: width 3s ease-in-out; 
+   width: 0%; 
+}
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}@media screen and (min-width: 768px) {
+  .progress-container {
+    width: 600px;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.7), transparent); 
+    animation: shimmer 2.5s infinite linear;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar {
+    animation: none !important; 
+    background: #4CAF50; 
+    width: 100%; 
+  }
+}
+/*Mini Project-2*/
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images.unsplash.com'); 
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    filter: brightness(90%) contrast(110%);
+}.frosted-card {
+    background: rgba(255, 255, 255, 0.15); 
+    border-radius: 15px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.hero-section {
+    padding: 40px;
+    max-width: 600px;
+    text-align: center;
+    animation: fadeIn 1s ease-out forwards;
+}
+.progress-container {
+  height: 24px;
+  width: 100%;
+  background-color: #f3f3f3;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background-color: #4CAF50; 
+  text-align: center;
+  line-height: 24px; 
+  color: white;
+  transition: width 3s ease-in-out; 
+  width: 0%; 
+}
+
+.loader-container {
+  height: 10px;
+  width: 100%;
+  background-color: #f3f3f3;
+  overflow: hidden;
+}
+
+.loader-bar {
+  height: 100%;
+  background-color: #2196F3; 
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  background-size: 50% 100%;
+  background-repeat: none;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+   
+    transform: translateX(-100%);
+  }
+  100% {
+    
+    transform: translateX(200%);
+  }
+}
+
+/*Mini Project-2*/
+.background-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("ocean.jpg"); 
+    background-size: cover;
+    background-position: center;
+    z-index: -2; 
+    filter: brightness(90%) contrast(110%);
+}
+
+.frosted-card {
+    background: rgba(255, 255, 255, 0.15); 
+    border-radius: 15px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.hero-section {
+    padding: 40px;
+    max-width: 600px;
+    text-align: center;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animated-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+    text-decoration: none;
+    display: inline-block;
+       transition: transform 0.3s ease, background-color 0.3s ease;
+    position: relative;
+}.animated-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    background-color: #0056b3;
+}
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 120%; 
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    opacity: 0;
+     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.27), opacity 0.3s;
+    pointer-events: none;
+}
+
+[data-tooltip]:hover::after {
+       transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 20; 
+    left: 0;
+    top: 0;
+     width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+        animation: overlayFadeIn 0.3s;
+}
+@keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.modal-content {
+    margin: 15% auto; 
+    padding: 20px;
+    width: 80%; 
+    max-width: 500px;
+    animation: modalSlideDown 0.5s ease-out;
+}
+
+@keyframes modalSlideDown {
+    from { opacity: 0; transform: translateY(-50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.close {
+    color: #fff;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close:hover,
+.close:focus {
+    color: #aaa;
+    text-decoration: none;
+}
+@media screen and (max-width: 768px) {
+    .nav-bar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 5%;
+    }
+    h1 {
+        font-size: 1.2rem;
+    }
+    .hero-section {
+        padding: 20px;
+        width: 90%;
+        margin: 5% auto;
+    }
+    .modal-content {
+        width: 90%;
+        margin-top: 30%;
+    }@media (prefers-reduced-motion: reduce) {
+        .hero-section, .modal-content, [data-tooltip]::after {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+        }
+    }
+}
+/*Mini Project-3*/
+.button-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    background-color: #4dc3ff; 
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.primary { background-color: #007bff; }
+.secondary { background-color: #28a745; }
+.danger { background-color: #dc3545; }
+.warning { background-color: #ffc107; color: black; }
+.btn:hover {
+     transform: scale(1.1);
+}
+
+.primary:hover { background-color: #0056b3; }
+.secondary:hover { background-color: #218838; }
+.danger:hover { background-color: #c82333; }
+.warning:hover { background-color: #e0a800; }
+
+@media (max-width: 600px) {
+    .button-container {
+           flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+               width: 80%;
+    }
+    .btn:hover {
+        transform: scale(1);
+    }
+}
+/*Mini Project-5*/
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 200px;
+  perspective: 1000px; 
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+}
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+    -webkit-backface-visibility: hidden; 
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.flip-card-front {
+  background-color: #bbb;
+  color: black;
+}
+
+.flip-card-back {
+  background-color: #2980b9;
+  color: white;
+  transform: rotateY(180deg);
+}
+/*Mini Project-8*/
+.skeleton-card {
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin: 20px;
+  background-color: #fff;
+}
+.skeleton-image {
+  height: 180px;
+  background-color: #e0e0e0; 
+}
+.skeleton-content {
+  padding: 20px;
+}
+.skeleton-line {
+  height: 1em;
+  margin-bottom: 0.5em;
+  border-radius: 4px;
+  background-color: #e0e0e0;
+}
+.skeleton-line.title {
+  width: 75%;
+  height: 1.5em;
+}
+.skeleton-image, .skeleton-line {
+  background: linear-gradient(90deg, #eff39c 25%, #fb84e9 50%, #7a7ed0 75%);
+  background-size: 200% 100%; 
+  animation: shimmer 1.5s infinite linear;
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0; 
+  }
+  100% {
+    background-position: 200% 0; 
+  }
+}
+
+    </style>
+</head>
+<body>
+  <h3>Mini Project-1</h3>  
+  <h4> Progress Bar Animation </h4>
+  <div class="progress-container">
+  <div class="progress-bar" style="width: 75%;">75%</div>
+</div><hr>
+<h3>Mini Project-2</h3>
+<h4> Responsive Landing Page </h4>
+    <div class="background-image"></div>
+    <header class="frosted-card nav-bar">
+        <h1>Glassmorphism Demo</h1>
+        <nav>
+            <a href="#features" class="animated-btn">Features</a>
+            <button id="openModalBtn" class="animated-btn" data-tooltip="Click to see a popup">Open Modal</button>
+        </nav>
+    </header>
+<main class="main-content">
+        <div class="frosted-card hero-section">
+            <h2>Welcome to the Future of UI</h2>
+            <p>A responsive design featuring modern CSS effects like frosted glass, subtle animations, and transitions.</p>
+            <button class="animated-btn primary-btn" data-tooltip="Get started with our service">Learn More</button>
+        </div>
+        </main>
+    <div id="myModal" class="modal">
+        <div class="modal-content frosted-card">
+            <span class="close">&times;</span>
+            <h3>An Animated Modal</h3>
+            <p>This is a responsive modal dialog with a subtle animation effect.</p>
+        </div>
+    </div><hr>
+    <h3>Mini Project-3</h3>
+    <h4> Button Hover Effects</h4>
+    <div class="button-container">
+    <button class="btn primary">Primary Button</button>
+    <button class="btn secondary">Secondary Button</button>
+    <button class="btn danger">Danger Button</button>
+    <button class="btn warning">Warning Button</button>
+</div>
+<hr>
+<h3>Mini Project-5</h3>
+<h4> Flip Card Animation </h4>
+<div class="flip-card">
+  <div class="flip-card-inner">
+    <div class="flip-card-front">
+      <h1>Front Side</h1>
+      <p>Hover over me!</p>
+    </div>
+    <div class="flip-card-back">
+      <h1>Back Side</h1>
+      <p>Surprise content!</p>
+    </div>
+  </div>
+</div><hr>
+<h3>Mini Project-8</h3>
+<h4></h4>
+<div class="card-container">
+    <div class="skeleton-card">
+        <div class="skeleton-image">
+          <img src="lotus.jpg" width="180px" style="align-items: center;">
+        </div>
+        <div class="skeleton-content">
+            <div class="skeleton-line title">
+              <h4>Lotus</h4>
+            </div>
+            <div class="skeleton-line"><p>National Flower</p></div>
+            <div class="skeleton-line"><p>Flower in different colour.</p></div>
+        </div>
+    </div>
+    
+</div>
+
+
+
+
+</body>
+</html>
